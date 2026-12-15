@@ -45,3 +45,10 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## GESTUNIV architecture
+- Keep identity schemas and role labels in `src/lib/auth.ts`, separate from server operations, so validation is shared without exposing credentials.
+- Place private pages under `_authenticated` and administrative pages under `_admin`; every privileged server operation also verifies an active administrator using the caller-scoped client.
+- Store roles only in `user_roles` and preserve column-scoped profile updates to prevent users changing activation or roles.
+- Disable public signup in hosted Auth and create accounts only through authenticated administrator operations.
+- Keep the initial administrator account's existing password unchanged when assigning its first role.

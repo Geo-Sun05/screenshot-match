@@ -119,6 +119,7 @@ export const updateUser = createServerFn({ method: "POST" })
     const { error: authError } = await supabaseAdmin.auth.admin.updateUserById(data.userId, {
       email: data.email,
       email_confirm: true,
+      ban_duration: data.actif ? "none" : "876000h",
     });
 
     if (authError) {
@@ -154,34 +155,11 @@ export const updateUserRoles = createServerFn({ method: "POST" })
     }
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: currentRoles, error: readError } = await supabaseAdmin
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", data.userId);
-
-    if (readError) {
-      throw new Error("Les rôles actuels n’ont pas pu être chargés.");
-    }
-
-    const current = currentRoles.map((item) => item.role);
-    const toAdd = data.roles.filter((role) => !current.includes(role));
-    const toRemove = current.filter((role) => !data.roles.includes(role));
-
-    if (toRemove.length) {
-      const { error } = await supabaseAdmin
-        .from("user_roles")
-        .delete()
-        .eq("user_id", data.userId)
-        .in("role", toRemove);
-      if (error) throw new Error("Les anciens rôles n’ont pas pu être retirés.");
-    }
-
-    if (toAdd.length) {
-      const { error } = await supabaseAdmin
-        .from("user_roles")
-        .insert(toAdd.map((role) => ({ user_id: data.userId, role })));
-      if (error) throw new Error("Les nouveaux rôles n’ont pas pu être attribués.");
-    }
+    const { error } = await supabaseAdmin.rpc("remplacer_roles", {
+      _user_id: data.userId,
+      _roles: data.roles,
+    });
+    if (error) throw new Error("Les rôles n’ont pas pu être enregistrés.");
 
     return { userId: data.userId };
   });

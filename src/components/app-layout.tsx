@@ -87,7 +87,7 @@ export function AppLayout({ access, children }: { access: Access; children: Reac
     await navigate({ to: "/auth", replace: true });
   }
 
-  const fullName = `${profile.prenom} ${profile.nom}`.trim();
+  const fullName = `${profile.prenom} ${profile.nom}`.trim() || profile.email;
   const initials = getInitials(profile.prenom, profile.nom);
 
   return (

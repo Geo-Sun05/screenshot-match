@@ -78,11 +78,6 @@ function AuthPage() {
         return;
       }
 
-      await supabase.rpc("journaliser_evenement", {
-        _evenement: "connexion",
-        _adresse_ip: "",
-        _user_agent: navigator.userAgent,
-      });
       await navigate({ to: "/tableau-de-bord", replace: true });
     } catch {
       setError("La connexion est momentanément indisponible. Réessayez dans quelques instants.");

@@ -120,6 +120,13 @@ export type Database = {
         Args: { _adresse_ip?: string; _evenement: string; _user_agent?: string }
         Returns: undefined
       }
+      remplacer_roles: {
+        Args: {
+          _roles: Database["public"]["Enums"]["app_role"][]
+          _user_id: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role:

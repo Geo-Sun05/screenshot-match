@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { listUsers } from "@/lib/admin.functions";
-import { isAppRole, ROLE_LABELS, ROLES, type AdminUser } from "@/lib/auth";
+import { ROLE_LABELS, ROLES, type AdminUser } from "@/lib/auth";
 
 export const Route = createFileRoute("/_authenticated/_admin/utilisateurs")({
   head: () => ({

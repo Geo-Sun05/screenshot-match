@@ -8,6 +8,13 @@
       "when": 1797235285567,
       "tag": "0000_create_gestuniv_auth_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797314202104,
+      "tag": "0001_harden_account_access",
+      "breakpoints": true
     }
   ]
 }

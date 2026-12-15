@@ -56,7 +56,7 @@ export const signInWithEmail = createServerFn({ method: "POST" })
 
     if (error || !authData.session || !authData.user) {
       await recordFailure(data.email, ip, userAgent);
-      return { ok: false, message: "E-mail ou mot de passe incorrect." };
+      return { ok: false, message: error?.code === "user_banned" ? "Ce compte est désactivé. Contactez l’administrateur." : "E-mail ou mot de passe incorrect." };
     }
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -81,5 +81,11 @@ export const signInWithEmail = createServerFn({ method: "POST" })
       };
     }
 
+    const { error: journalError } = await supabasePublic.rpc("journaliser_evenement", {
+      _evenement: "connexion",
+      _adresse_ip: ip,
+      _user_agent: userAgent,
+    });
+    if (journalError) throw new Error("La connexion n’a pas pu être journalisée.");
     return { ok: true, session: authData.session };
   });
