@@ -6,3 +6,4 @@
 - [x] Construire le layout GESTUNIV et les six tableaux de bord
 - [x] Construire l’administration des utilisateurs et le journal
 - [x] Créer le premier administrateur avec l’adresse confirmée et vérifier les parcours
+- [ ] Créer la structure académique, ses règles de sécurité et ses données de démonstration

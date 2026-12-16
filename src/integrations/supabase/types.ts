@@ -14,6 +14,202 @@ export type Database = {
   }
   public: {
     Tables: {
+      annees_academiques: {
+        Row: {
+          active: boolean
+          created_at: string
+          date_debut: string
+          date_fin: string
+          id: string
+          libelle: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string
+          date_debut: string
+          date_fin: string
+          id?: string
+          libelle: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          date_debut?: string
+          date_fin?: string
+          id?: string
+          libelle?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      classes: {
+        Row: {
+          annee_academique_id: string
+          capacite: number | null
+          created_at: string
+          id: string
+          niveau_id: string
+          nom: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          annee_academique_id: string
+          capacite?: number | null
+          created_at?: string
+          id?: string
+          niveau_id: string
+          nom: string
+          updated_at?: string
+        }
+        Update: {
+          annee_academique_id?: string
+          capacite?: number | null
+          created_at?: string
+          id?: string
+          niveau_id?: string
+          nom?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "classes_annee_academique_id_fkey"
+            columns: ["annee_academique_id"]
+            isOneToOne: false
+            referencedRelation: "annees_academiques"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "classes_niveau_id_fkey"
+            columns: ["niveau_id"]
+            isOneToOne: false
+            referencedRelation: "niveaux"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      departements: {
+        Row: {
+          code: string
+          created_at: string
+          faculte_id: string
+          id: string
+          nom: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          faculte_id: string
+          id?: string
+          nom: string
+          updated_at?: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          faculte_id?: string
+          id?: string
+          nom?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "departements_faculte_id_fkey"
+            columns: ["faculte_id"]
+            isOneToOne: false
+            referencedRelation: "facultes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      facultes: {
+        Row: {
+          code: string
+          created_at: string
+          description: string | null
+          id: string
+          nom: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          nom: string
+          updated_at?: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          nom?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      formations: {
+        Row: {
+          code: string
+          created_at: string
+          departement_id: string
+          description: string | null
+          diplome: Database["public"]["Enums"]["diplome_type"]
+          duree_annees: number
+          id: string
+          intitule: string
+          responsable_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          departement_id: string
+          description?: string | null
+          diplome: Database["public"]["Enums"]["diplome_type"]
+          duree_annees: number
+          id?: string
+          intitule: string
+          responsable_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          departement_id?: string
+          description?: string | null
+          diplome?: Database["public"]["Enums"]["diplome_type"]
+          duree_annees?: number
+          id?: string
+          intitule?: string
+          responsable_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "formations_departement_id_fkey"
+            columns: ["departement_id"]
+            isOneToOne: false
+            referencedRelation: "departements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "formations_responsable_id_fkey"
+            columns: ["responsable_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       journal_connexions: {
         Row: {
           adresse_ip: string | null
@@ -46,6 +242,93 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      matieres: {
+        Row: {
+          code_ue: string
+          coefficient: number
+          created_at: string
+          credits: number
+          id: string
+          intitule: string
+          niveau_id: string
+          semestre: number
+          updated_at: string
+          volume_horaire: number
+        }
+        ComputedFields: never
+        Insert: {
+          code_ue: string
+          coefficient: number
+          created_at?: string
+          credits: number
+          id?: string
+          intitule: string
+          niveau_id: string
+          semestre: number
+          updated_at?: string
+          volume_horaire: number
+        }
+        Update: {
+          code_ue?: string
+          coefficient?: number
+          created_at?: string
+          credits?: number
+          id?: string
+          intitule?: string
+          niveau_id?: string
+          semestre?: number
+          updated_at?: string
+          volume_horaire?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "matieres_niveau_id_fkey"
+            columns: ["niveau_id"]
+            isOneToOne: false
+            referencedRelation: "niveaux"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      niveaux: {
+        Row: {
+          code: string
+          created_at: string
+          formation_id: string
+          id: string
+          libelle: string
+          ordre: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          formation_id: string
+          id?: string
+          libelle: string
+          ordre: number
+          updated_at?: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          formation_id?: string
+          id?: string
+          libelle?: string
+          ordre?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "niveaux_formation_id_fkey"
+            columns: ["formation_id"]
+            isOneToOne: false
+            referencedRelation: "formations"
             referencedColumns: ["id"]
           },
         ]
@@ -136,6 +419,7 @@ export type Database = {
         | "enseignant"
         | "comptable"
         | "etudiant"
+      diplome_type: "licence" | "master" | "doctorat" | "autre"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -271,6 +555,7 @@ export const Constants = {
         "comptable",
         "etudiant",
       ],
+      diplome_type: ["licence", "master", "doctorat", "autre"],
     },
   },
 } as const
