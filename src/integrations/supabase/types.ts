@@ -388,6 +388,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      definir_annee_active: { Args: { _annee_id: string }; Returns: undefined }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
