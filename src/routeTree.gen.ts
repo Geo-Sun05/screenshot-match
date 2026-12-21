@@ -14,10 +14,18 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as MotDePasseOublieRouteImport } from './routes/mot-de-passe-oublie'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedAcademicRouteRouteImport } from './routes/_authenticated/_academic/route'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/_admin/route'
 import { Route as AuthenticatedAccesRefuseRouteImport } from './routes/_authenticated/acces-refuse'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
 import { Route as AuthenticatedTableauDeBordRouteImport } from './routes/_authenticated/tableau-de-bord'
+import { Route as AuthenticatedAcademicAnneesAcademiquesRouteImport } from './routes/_authenticated/_academic/annees-academiques'
+import { Route as AuthenticatedAcademicClassesRouteImport } from './routes/_authenticated/_academic/classes'
+import { Route as AuthenticatedAcademicDepartementsRouteImport } from './routes/_authenticated/_academic/departements'
+import { Route as AuthenticatedAcademicFacultesRouteImport } from './routes/_authenticated/_academic/facultes'
+import { Route as AuthenticatedAcademicFormationsRouteImport } from './routes/_authenticated/_academic/formations'
+import { Route as AuthenticatedAcademicMatieresRouteImport } from './routes/_authenticated/_academic/matieres'
+import { Route as AuthenticatedAcademicNiveauxRouteImport } from './routes/_authenticated/_academic/niveaux'
 import { Route as AuthenticatedAdminJournalConnexionsRouteImport } from './routes/_authenticated/_admin/journal-connexions'
 import { Route as AuthenticatedAdminUtilisateursRouteImport } from './routes/_authenticated/_admin/utilisateurs'
 
@@ -45,6 +53,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAcademicRouteRoute =
+  AuthenticatedAcademicRouteRouteImport.update({
+    id: '/_academic',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
   id: '/_admin',
   getParentRoute: () => AuthenticatedRouteRoute,
@@ -65,6 +78,48 @@ const AuthenticatedTableauDeBordRoute =
     id: '/tableau-de-bord',
     path: '/tableau-de-bord',
     getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAcademicAnneesAcademiquesRoute =
+  AuthenticatedAcademicAnneesAcademiquesRouteImport.update({
+    id: '/annees-academiques',
+    path: '/annees-academiques',
+    getParentRoute: () => AuthenticatedAcademicRouteRoute,
+  } as any)
+const AuthenticatedAcademicClassesRoute =
+  AuthenticatedAcademicClassesRouteImport.update({
+    id: '/classes',
+    path: '/classes',
+    getParentRoute: () => AuthenticatedAcademicRouteRoute,
+  } as any)
+const AuthenticatedAcademicDepartementsRoute =
+  AuthenticatedAcademicDepartementsRouteImport.update({
+    id: '/departements',
+    path: '/departements',
+    getParentRoute: () => AuthenticatedAcademicRouteRoute,
+  } as any)
+const AuthenticatedAcademicFacultesRoute =
+  AuthenticatedAcademicFacultesRouteImport.update({
+    id: '/facultes',
+    path: '/facultes',
+    getParentRoute: () => AuthenticatedAcademicRouteRoute,
+  } as any)
+const AuthenticatedAcademicFormationsRoute =
+  AuthenticatedAcademicFormationsRouteImport.update({
+    id: '/formations',
+    path: '/formations',
+    getParentRoute: () => AuthenticatedAcademicRouteRoute,
+  } as any)
+const AuthenticatedAcademicMatieresRoute =
+  AuthenticatedAcademicMatieresRouteImport.update({
+    id: '/matieres',
+    path: '/matieres',
+    getParentRoute: () => AuthenticatedAcademicRouteRoute,
+  } as any)
+const AuthenticatedAcademicNiveauxRoute =
+  AuthenticatedAcademicNiveauxRouteImport.update({
+    id: '/niveaux',
+    path: '/niveaux',
+    getParentRoute: () => AuthenticatedAcademicRouteRoute,
   } as any)
 const AuthenticatedAdminJournalConnexionsRoute =
   AuthenticatedAdminJournalConnexionsRouteImport.update({
@@ -87,6 +142,13 @@ export interface FileRoutesByFullPath {
   '/acces-refuse': typeof AuthenticatedAccesRefuseRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/tableau-de-bord': typeof AuthenticatedTableauDeBordRoute
+  '/annees-academiques': typeof AuthenticatedAcademicAnneesAcademiquesRoute
+  '/classes': typeof AuthenticatedAcademicClassesRoute
+  '/departements': typeof AuthenticatedAcademicDepartementsRoute
+  '/facultes': typeof AuthenticatedAcademicFacultesRoute
+  '/formations': typeof AuthenticatedAcademicFormationsRoute
+  '/matieres': typeof AuthenticatedAcademicMatieresRoute
+  '/niveaux': typeof AuthenticatedAcademicNiveauxRoute
   '/journal-connexions': typeof AuthenticatedAdminJournalConnexionsRoute
   '/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
 }
@@ -98,6 +160,13 @@ export interface FileRoutesByTo {
   '/acces-refuse': typeof AuthenticatedAccesRefuseRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/tableau-de-bord': typeof AuthenticatedTableauDeBordRoute
+  '/annees-academiques': typeof AuthenticatedAcademicAnneesAcademiquesRoute
+  '/classes': typeof AuthenticatedAcademicClassesRoute
+  '/departements': typeof AuthenticatedAcademicDepartementsRoute
+  '/facultes': typeof AuthenticatedAcademicFacultesRoute
+  '/formations': typeof AuthenticatedAcademicFormationsRoute
+  '/matieres': typeof AuthenticatedAcademicMatieresRoute
+  '/niveaux': typeof AuthenticatedAcademicNiveauxRoute
   '/journal-connexions': typeof AuthenticatedAdminJournalConnexionsRoute
   '/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
 }
@@ -108,10 +177,18 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/_academic': typeof AuthenticatedAcademicRouteRouteWithChildren
   '/_authenticated/_admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/acces-refuse': typeof AuthenticatedAccesRefuseRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
   '/_authenticated/tableau-de-bord': typeof AuthenticatedTableauDeBordRoute
+  '/_authenticated/_academic/annees-academiques': typeof AuthenticatedAcademicAnneesAcademiquesRoute
+  '/_authenticated/_academic/classes': typeof AuthenticatedAcademicClassesRoute
+  '/_authenticated/_academic/departements': typeof AuthenticatedAcademicDepartementsRoute
+  '/_authenticated/_academic/facultes': typeof AuthenticatedAcademicFacultesRoute
+  '/_authenticated/_academic/formations': typeof AuthenticatedAcademicFormationsRoute
+  '/_authenticated/_academic/matieres': typeof AuthenticatedAcademicMatieresRoute
+  '/_authenticated/_academic/niveaux': typeof AuthenticatedAcademicNiveauxRoute
   '/_authenticated/_admin/journal-connexions': typeof AuthenticatedAdminJournalConnexionsRoute
   '/_authenticated/_admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
 }
@@ -125,6 +202,13 @@ export interface FileRouteTypes {
     | '/acces-refuse'
     | '/profil'
     | '/tableau-de-bord'
+    | '/annees-academiques'
+    | '/classes'
+    | '/departements'
+    | '/facultes'
+    | '/formations'
+    | '/matieres'
+    | '/niveaux'
     | '/journal-connexions'
     | '/utilisateurs'
   fileRoutesByTo: FileRoutesByTo
@@ -136,6 +220,13 @@ export interface FileRouteTypes {
     | '/acces-refuse'
     | '/profil'
     | '/tableau-de-bord'
+    | '/annees-academiques'
+    | '/classes'
+    | '/departements'
+    | '/facultes'
+    | '/formations'
+    | '/matieres'
+    | '/niveaux'
     | '/journal-connexions'
     | '/utilisateurs'
   id:
@@ -145,10 +236,18 @@ export interface FileRouteTypes {
     | '/auth'
     | '/mot-de-passe-oublie'
     | '/reset-password'
+    | '/_authenticated/_academic'
     | '/_authenticated/_admin'
     | '/_authenticated/acces-refuse'
     | '/_authenticated/profil'
     | '/_authenticated/tableau-de-bord'
+    | '/_authenticated/_academic/annees-academiques'
+    | '/_authenticated/_academic/classes'
+    | '/_authenticated/_academic/departements'
+    | '/_authenticated/_academic/facultes'
+    | '/_authenticated/_academic/formations'
+    | '/_authenticated/_academic/matieres'
+    | '/_authenticated/_academic/niveaux'
     | '/_authenticated/_admin/journal-connexions'
     | '/_authenticated/_admin/utilisateurs'
   fileRoutesById: FileRoutesById
@@ -198,6 +297,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/_academic': {
+      id: '/_authenticated/_academic'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedAcademicRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/_admin': {
       id: '/_authenticated/_admin'
       path: ''
@@ -226,6 +332,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTableauDeBordRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/_academic/annees-academiques': {
+      id: '/_authenticated/_academic/annees-academiques'
+      path: '/annees-academiques'
+      fullPath: '/annees-academiques'
+      preLoaderRoute: typeof AuthenticatedAcademicAnneesAcademiquesRouteImport
+      parentRoute: typeof AuthenticatedAcademicRouteRoute
+    }
+    '/_authenticated/_academic/classes': {
+      id: '/_authenticated/_academic/classes'
+      path: '/classes'
+      fullPath: '/classes'
+      preLoaderRoute: typeof AuthenticatedAcademicClassesRouteImport
+      parentRoute: typeof AuthenticatedAcademicRouteRoute
+    }
+    '/_authenticated/_academic/departements': {
+      id: '/_authenticated/_academic/departements'
+      path: '/departements'
+      fullPath: '/departements'
+      preLoaderRoute: typeof AuthenticatedAcademicDepartementsRouteImport
+      parentRoute: typeof AuthenticatedAcademicRouteRoute
+    }
+    '/_authenticated/_academic/facultes': {
+      id: '/_authenticated/_academic/facultes'
+      path: '/facultes'
+      fullPath: '/facultes'
+      preLoaderRoute: typeof AuthenticatedAcademicFacultesRouteImport
+      parentRoute: typeof AuthenticatedAcademicRouteRoute
+    }
+    '/_authenticated/_academic/formations': {
+      id: '/_authenticated/_academic/formations'
+      path: '/formations'
+      fullPath: '/formations'
+      preLoaderRoute: typeof AuthenticatedAcademicFormationsRouteImport
+      parentRoute: typeof AuthenticatedAcademicRouteRoute
+    }
+    '/_authenticated/_academic/matieres': {
+      id: '/_authenticated/_academic/matieres'
+      path: '/matieres'
+      fullPath: '/matieres'
+      preLoaderRoute: typeof AuthenticatedAcademicMatieresRouteImport
+      parentRoute: typeof AuthenticatedAcademicRouteRoute
+    }
+    '/_authenticated/_academic/niveaux': {
+      id: '/_authenticated/_academic/niveaux'
+      path: '/niveaux'
+      fullPath: '/niveaux'
+      preLoaderRoute: typeof AuthenticatedAcademicNiveauxRouteImport
+      parentRoute: typeof AuthenticatedAcademicRouteRoute
+    }
     '/_authenticated/_admin/journal-connexions': {
       id: '/_authenticated/_admin/journal-connexions'
       path: '/journal-connexions'
@@ -242,6 +397,34 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface AuthenticatedAcademicRouteRouteChildren {
+  AuthenticatedAcademicAnneesAcademiquesRoute: typeof AuthenticatedAcademicAnneesAcademiquesRoute
+  AuthenticatedAcademicClassesRoute: typeof AuthenticatedAcademicClassesRoute
+  AuthenticatedAcademicDepartementsRoute: typeof AuthenticatedAcademicDepartementsRoute
+  AuthenticatedAcademicFacultesRoute: typeof AuthenticatedAcademicFacultesRoute
+  AuthenticatedAcademicFormationsRoute: typeof AuthenticatedAcademicFormationsRoute
+  AuthenticatedAcademicMatieresRoute: typeof AuthenticatedAcademicMatieresRoute
+  AuthenticatedAcademicNiveauxRoute: typeof AuthenticatedAcademicNiveauxRoute
+}
+
+const AuthenticatedAcademicRouteRouteChildren: AuthenticatedAcademicRouteRouteChildren =
+  {
+    AuthenticatedAcademicAnneesAcademiquesRoute:
+      AuthenticatedAcademicAnneesAcademiquesRoute,
+    AuthenticatedAcademicClassesRoute: AuthenticatedAcademicClassesRoute,
+    AuthenticatedAcademicDepartementsRoute:
+      AuthenticatedAcademicDepartementsRoute,
+    AuthenticatedAcademicFacultesRoute: AuthenticatedAcademicFacultesRoute,
+    AuthenticatedAcademicFormationsRoute: AuthenticatedAcademicFormationsRoute,
+    AuthenticatedAcademicMatieresRoute: AuthenticatedAcademicMatieresRoute,
+    AuthenticatedAcademicNiveauxRoute: AuthenticatedAcademicNiveauxRoute,
+  }
+
+const AuthenticatedAcademicRouteRouteWithChildren =
+  AuthenticatedAcademicRouteRoute._addFileChildren(
+    AuthenticatedAcademicRouteRouteChildren,
+  )
 
 interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminJournalConnexionsRoute: typeof AuthenticatedAdminJournalConnexionsRoute
@@ -261,6 +444,7 @@ const AuthenticatedAdminRouteRouteWithChildren =
   )
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAcademicRouteRoute: typeof AuthenticatedAcademicRouteRouteWithChildren
   AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
   AuthenticatedAccesRefuseRoute: typeof AuthenticatedAccesRefuseRoute
   AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
@@ -268,6 +452,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAcademicRouteRoute: AuthenticatedAcademicRouteRouteWithChildren,
   AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
   AuthenticatedAccesRefuseRoute: AuthenticatedAccesRefuseRoute,
   AuthenticatedProfilRoute: AuthenticatedProfilRoute,

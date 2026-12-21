@@ -17,25 +17,25 @@ export const listAcademic = createServerFn({ method: "GET" }).middleware([requir
     const e = data.entity;
     if (data.faculte) {
       if (e === "facultes") query = query.eq("id", data.faculte);
-      if (e === "departements") query = query.eq("faculte_id", data.faculte);
+      if (e === "departements") query = query.filter("faculte_id", "eq", data.faculte);
       if (e === "formations") query = query.eq("departements.faculte_id", data.faculte);
       if (e === "niveaux") query = query.eq("formations.departements.faculte_id", data.faculte);
       if (e === "classes" || e === "matieres") query = query.eq("niveaux.formations.departements.faculte_id", data.faculte);
     }
     if (data.departement) {
       if (e === "departements") query = query.eq("id", data.departement);
-      if (e === "formations") query = query.eq("departement_id", data.departement);
+      if (e === "formations") query = query.filter("departement_id", "eq", data.departement);
       if (e === "niveaux") query = query.eq("formations.departement_id", data.departement);
       if (e === "classes" || e === "matieres") query = query.eq("niveaux.formations.departement_id", data.departement);
     }
     if (data.formation) {
       if (e === "formations") query = query.eq("id", data.formation);
-      if (e === "niveaux") query = query.eq("formation_id", data.formation);
+      if (e === "niveaux") query = query.filter("formation_id", "eq", data.formation);
       if (e === "classes" || e === "matieres") query = query.eq("niveaux.formation_id", data.formation);
     }
     if (data.niveau) {
       if (e === "niveaux") query = query.eq("id", data.niveau);
-      if (e === "classes" || e === "matieres") query = query.eq("niveau_id", data.niveau);
+      if (e === "classes" || e === "matieres") query = query.filter("niveau_id", "eq", data.niveau);
     }
     query = query.order(sort, { ascending: !data.desc }).order("id");
     const rows: AcademicRow[] = [];

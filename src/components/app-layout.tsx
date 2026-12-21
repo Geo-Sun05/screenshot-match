@@ -22,6 +22,8 @@ import {
   type Access,
 } from "@/lib/auth";
 import { cn } from "@/lib/utils";
+import { canReadAcademic } from "@/lib/academic";
+import { AcademicNavigation } from "@/components/academic/academic-navigation";
 
 const baseNavigation = [
   { title: "Tableau de bord", url: "/tableau-de-bord", icon: LayoutDashboard },
@@ -33,7 +35,7 @@ const adminNavigation = [
   { title: "Journal des connexions", url: "/journal-connexions", icon: ScrollText },
 ] as const;
 
-function Navigation({ isAdmin, onNavigate }: { isAdmin: boolean; onNavigate?: () => void }) {
+function Navigation({ isAdmin, academic, onNavigate }: { isAdmin: boolean; academic: boolean; onNavigate?: () => void }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const items = isAdmin ? [...baseNavigation, ...adminNavigation] : [...baseNavigation];
 
@@ -59,6 +61,7 @@ function Navigation({ isAdmin, onNavigate }: { isAdmin: boolean; onNavigate?: ()
           </Link>
         );
       })}
+      {academic && <AcademicNavigation onNavigate={onNavigate} />}
     </nav>
   );
 }
@@ -92,7 +95,7 @@ export function AppLayout({ access, children }: { access: Access; children: Reac
 
   return (
     <div className="min-h-screen bg-background">
-      <aside className="fixed inset-y-0 left-0 hidden w-72 flex-col bg-sidebar p-5 text-sidebar-foreground lg:flex">
+      <aside className="fixed inset-y-0 left-0 hidden w-72 flex-col overflow-y-auto bg-sidebar p-5 text-sidebar-foreground lg:flex">
         <div className="px-2 py-3">
           <BrandMark />
         </div>
@@ -100,7 +103,7 @@ export function AppLayout({ access, children }: { access: Access; children: Reac
         <p className="mb-3 px-3 text-xs font-semibold tracking-[0.16em] text-sidebar-foreground/45">
           NAVIGATION
         </p>
-        <Navigation isAdmin={isAdmin} />
+        <Navigation isAdmin={isAdmin} academic={canReadAcademic(access.roles)} />
         <div className="mt-auto rounded-xl border border-sidebar-border bg-sidebar-accent/45 p-4">
           <div className="flex items-center gap-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-sidebar-primary text-sm font-bold text-sidebar-primary-foreground">
@@ -129,7 +132,7 @@ export function AppLayout({ access, children }: { access: Access; children: Reac
                 <SheetTitle className="mb-8 mt-2 text-left text-sidebar-foreground">
                   <BrandMark compact />
                 </SheetTitle>
-                <Navigation isAdmin={isAdmin} onNavigate={() => setMenuOpen(false)} />
+                <Navigation isAdmin={isAdmin} academic={canReadAcademic(access.roles)} onNavigate={() => setMenuOpen(false)} />
               </SheetContent>
             </Sheet>
             <div>
